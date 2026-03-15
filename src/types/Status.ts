@@ -1,4 +1,4 @@
 export type Status =
-  | "pending"
+  | "opne"
   | "in_progress"
   | "done"
