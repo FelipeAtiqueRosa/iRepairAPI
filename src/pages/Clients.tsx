@@ -64,30 +64,30 @@ export function Clients(){
     }
 
     return(
-        <div>
-            <form onSubmit={handleSubmit}>
+        <div className="bg-slate-800 min-h-screen p-10">
+            <form onSubmit={handleSubmit} className="flex justify-center gap-10">
                 <input type="text" value={clientForm.name} placeholder="Digite o nome"
-                className="bg-white text-2xl rounded-lg text-center"
+                className="bg-white text-2xl rounded-lg text-center border-2"
                 onChange={(e) => setClientForm({
                     ...clientForm,
                     name: e.target.value,
                 })}></input>
 
                 <input type="text" value={clientForm.phone} placeholder="Digite o numero"
-                className="bg-white text-2xl rounded-lg text-center"
+                className="bg-white text-2xl rounded-lg text-center border-2"
                 onChange={(e) => setClientForm({
                     ...clientForm,
                     phone: e.target.value,
                 })}></input>
 
                 <input type="text" value={clientForm.email} placeholder="Digite o email"
-                className="bg-white text-2xl rounded-lg text-center"
+                className="bg-white text-2xl rounded-lg text-center border-2"
                 onChange={(e) => setClientForm({
                     ...clientForm,
                     email: e.target.value,
                 })}></input>
 
-                <button type="submit" className="bg-slate-800 text-white px-6 py-2 rounded-md hover:bg-slate-600"
+                <button type="submit" className="bg-white text-gray-500 px-6 py-2 rounded-md hover:bg-emerald-400"
                 >Enviar</button>
 
             </form>

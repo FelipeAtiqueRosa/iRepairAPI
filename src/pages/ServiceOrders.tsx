@@ -111,7 +111,7 @@ export function ServiceOrders() {
                 <button type="submit">Create</button>
             </form>
 
-            <h2>Service Orders</h2>
+            <h2 className="text-3xl font-bold mb-6">Service Orders</h2>
             {orders.map((order) => (
                 <div key={order.id}>
                     <p>Dispositivo: {order.device}</p>

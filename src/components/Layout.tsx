@@ -8,10 +8,10 @@ export function Layout() {
                     <h1 className ="text-6xl font-bold p-15">iRepair</h1>
                 </div>
 
-                <nav>
-                    <Link to="/">Dashboard</Link>
-                    <Link to="/clients">Clientes</Link>
-                    <Link to="/service-orders">Service Orders</Link>
+                <nav className="flex justify-center gap-10 p-10 bg-emerald-700">
+                    <Link to="/" className="text-2xl font-bold">Dashboard</Link>
+                    <Link to="/clients" className="text-2xl font-bold">Clientes</Link>
+                    <Link to="/service-orders" className="text-2xl font-bold">Service Orders</Link>
                 </nav>
 
             </header>
