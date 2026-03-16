@@ -30,7 +30,13 @@ export function Clients(){
     async function handleSubmit(e: React.FormEvent) {
         e.preventDefault();
 
+        if (!clientForm.name || !clientForm.phone || !clientForm.email) {
+            alert("Preencha todos os campos")
+            return
+        }
+
         try{
+            console.log(clientForm)
             await api.post("/api/clients", {
                 name: clientForm.name,
                 phone: clientForm.phone,
@@ -80,7 +86,7 @@ export function Clients(){
                     phone: e.target.value,
                 })}></input>
 
-                <input type="text" value={clientForm.email} placeholder="Digite o email"
+                <input type="email" value={clientForm.email} placeholder="Digite o email"
                 className="bg-white text-2xl rounded-lg text-center border-2"
                 onChange={(e) => setClientForm({
                     ...clientForm,

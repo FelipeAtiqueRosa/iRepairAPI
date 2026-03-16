@@ -74,11 +74,12 @@ export function ServiceOrders() {
     }
 
     return(
-        <div>
+        <div className="bg-slate-800 min-h-screen p-10">
 
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} className="flex justify-center gap-10">
                 <select
                     value={form.clientId}
+                    className="bg-white text-2xl rounded-lg text-center border-2"
                     onChange={(e) =>
                     setForm({ ...form, clientId: e.target.value})
                     }
@@ -95,6 +96,7 @@ export function ServiceOrders() {
                 <input
                     placeholder="Device"
                     value={form.device}
+                    className="bg-white text-2xl rounded-lg text-center border-2"
                     onChange={(e) =>
                     setForm({ ...form, device: e.target.value })
                     }
@@ -103,14 +105,19 @@ export function ServiceOrders() {
                 <input
                     placeholder="Issue"
                     value={form.issue}
+                    className="bg-white text-2xl rounded-lg text-center border-2"
                     onChange={(e) =>
                     setForm({ ...form, issue: e.target.value })
                     }
                 />
 
-                <button type="submit">Create</button>
+                <button type="submit" 
+                className="bg-white text-gray-500 px-6 py-2 rounded-md hover:bg-emerald-400"
+                >
+                    Create
+                </button>
             </form>
-
+            
             <h2 className="text-3xl font-bold mb-6">Service Orders</h2>
             {orders.map((order) => (
                 <div key={order.id}>
@@ -119,7 +126,7 @@ export function ServiceOrders() {
                     <p>Status: {order.status}</p>
                     <button
                     onClick={() => handleDelete(order.id)}
-                    className="bg-red-500 text-white px-4 py-2 rounded-md"
+                    className="bg-white text-gray-500 px-6 py-2 rounded-md hover:bg-emerald-400"
                     >
                     Deletar
                     </button>
