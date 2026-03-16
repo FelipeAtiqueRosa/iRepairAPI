@@ -1,6 +1,130 @@
+import { useEffect, useState } from "react";
+import type { ServiceOrder } from "../types/ServiceOrder";
+import { api } from "../services/api";
+import type { Client } from "../types/Client";
+
 export function ServiceOrders() {
+    const [orders, setOrders] = useState<ServiceOrder[]>([])
+    const [loading, setLoading] = useState(true)
+    const [clients, setClients] = useState<Client[]>([])
+    const [form, setForm] = useState({
+        clientId: "",
+        device: "",
+        issue: "",
+        status: "open"
+    })
+
+    async function fetchOrders() {
+        try{
+            const response = await api.get("/api/service-orders")
+            setOrders(response.data.data)
+        } catch(error) {
+            console.error("Erro ao buscar ordens:", error)
+        } finally {
+            setLoading(false)
+        }
+    }
+
+    async function fetchClients() {
+        try{
+            const response = await api.get("/api/clients")
+            setClients(response.data.data)
+        } catch(error) {
+            console.error("Erro ao buscar cliente", error)
+        }
+    }
+
+    useEffect(() => {
+        fetchOrders()
+        fetchClients()
+    }, [])
+
+    if (loading) {
+        return <p>Loading...</p>
+    }
+
+    async function handleDelete(id: number) {
+        try {
+            await api.delete(`/api/service-orders/${id}`)
+            fetchOrders()
+        } catch (error) {
+            console.error("Erro ao deletar ordem:", error)
+        }
+    }
+
+    async function handleSubmit(e: React.FormEvent) {
+        e.preventDefault()
+        try{
+            await api.post("/api/service-orders", {
+                clientId: Number(form.clientId),
+                device: form.device,
+                issue: form.issue,
+                status: "open",
+            })
+            fetchOrders()
+            setForm({
+                clientId: "",
+                device: "",
+                issue: "",
+                status: "open",
+            })
+        } catch(error) {
+            console.error("Erro ao criar ordem", error)
+        }
+    }
+
     return(
-        <>
-        </>
+        <div>
+
+            <form onSubmit={handleSubmit}>
+                <select
+                    value={form.clientId}
+                    onChange={(e) =>
+                    setForm({ ...form, clientId: e.target.value})
+                    }
+                >
+                    <option value="">Selecione um cliente</option>
+
+                    {clients.map((client) => (
+                    <option key={client.id} value={client.id}>
+                        {client.name}
+                    </option>
+                    ))}
+                </select>
+
+                <input
+                    placeholder="Device"
+                    value={form.device}
+                    onChange={(e) =>
+                    setForm({ ...form, device: e.target.value })
+                    }
+                />
+
+                <input
+                    placeholder="Issue"
+                    value={form.issue}
+                    onChange={(e) =>
+                    setForm({ ...form, issue: e.target.value })
+                    }
+                />
+
+                <button type="submit">Create</button>
+            </form>
+
+            <h2>Service Orders</h2>
+            {orders.map((order) => (
+                <div key={order.id}>
+                    <p>Dispositivo: {order.device}</p>
+                    <p>Defeito: {order.issue}</p>
+                    <p>Status: {order.status}</p>
+                    <button
+                    onClick={() => handleDelete(order.id)}
+                    className="bg-red-500 text-white px-4 py-2 rounded-md"
+                    >
+                    Deletar
+                    </button>
+                </div>
+            ))}
+        </div>
     );
 }

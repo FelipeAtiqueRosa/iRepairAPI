@@ -7,7 +7,7 @@ export function Clients(){
     const [loading, setLoading] = useState(true);
     const [clientForm, setClientForm] = useState({
         name: "",
-        phone: 0,
+        phone: "",
         email: "",
     })
     
@@ -41,7 +41,7 @@ export function Clients(){
 
             setClientForm({
                 name: "",
-                phone: 0,
+                phone: "",
                 email: "",
             })
         } catch(error) {
@@ -77,7 +77,7 @@ export function Clients(){
                 className="bg-white text-2xl rounded-lg text-center"
                 onChange={(e) => setClientForm({
                     ...clientForm,
-                    phone: Number(e.target.value),
+                    phone: e.target.value,
                 })}></input>
 
                 <input type="text" value={clientForm.email} placeholder="Digite o email"
@@ -110,7 +110,7 @@ export function Clients(){
                     Delete
                     </button>
                 </div>
-            ))}
+                ))}
         </div>
     );
 }
