@@ -119,19 +119,22 @@ export function ServiceOrders() {
             </form>
             
             <h2 className="text-3xl text-white font-bold mb-6">Service Orders</h2>
-            {orders.map((order) => (
-                <div key={order.id}>
-                    <p>Dispositivo: {order.device}</p>
-                    <p>Defeito: {order.issue}</p>
-                    <p>Status: {order.status}</p>
-                    <button
-                    onClick={() => handleDelete(order.id)}
-                    className="bg-white text-gray-500 px-6 py-2 rounded-md hover:bg-emerald-400"
-                    >
-                    Deletar
-                    </button>
-                </div>
-            ))}
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {orders.map((order) => (
+                    <div key={order.id} 
+                    className="bg-white p-6 rounded-lg shadow-md flex flex-col justify-between">
+                        <p className="font-semibold">Dispositivo: {order.device}</p>
+                        <p className="font-semibold">Defeito: {order.issue}</p>
+                        <p className="font-semibold">Status: {order.status}</p>
+                        <button
+                        onClick={() => handleDelete(order.id)}
+                        className="mt-4 bg-red-500 text-white py-2 rounded-md hover:bg-red-600 transition"
+                        >
+                        Deletar
+                        </button>
+                    </div>
+                ))}
+            </div>
         </div>
     );
 }
