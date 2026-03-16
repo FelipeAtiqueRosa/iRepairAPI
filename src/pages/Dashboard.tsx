@@ -8,14 +8,14 @@ export function Dashboard() {
 
     useEffect(() => {
         async function fetchServiceOrders() {
-        try {
-            const response = await api.get("/api/service-orders")
-            setServiceOrders(response.data.data)
-        } catch (error) {
-            console.error("Erro no fetch do service-orders:", error)
-        } finally {
-            setLoading(false)
-        }
+            try {
+                const response = await api.get("/api/service-orders")
+                setServiceOrders(response.data.data)
+            } catch (error) {
+                console.error("Erro no fetch do service-orders:", error)
+            } finally {
+                setLoading(false)
+            }
         }
 
         fetchServiceOrders()
@@ -26,16 +26,19 @@ export function Dashboard() {
     }
 
     return(
-        <div>
-            <h2>Dashboard</h2>
+        <div className="bg-slate-800 min-h-screen p-10 text-white">
+            <h2 className="text-3xl font-bold mb-8">Dashboard</h2>
 
-            {serviceOrders.map((order) => (
-                <div key={order.id}>
-                    <p>Device: {order.device}</p>
-                    <p>Issue: {order.issue}</p>
-                    <p>Status: {order.status}</p>
-                </div>
-            ))}
+            <div className="grid grid-cols-3 gap-6">
+                {serviceOrders.map((order) => (
+                    <div key={order.id}
+                    className="bg-slate-200 text-black p-6 rounded-lg shadow-md">
+                        <p>Device: {order.device}</p>
+                        <p>Issue: {order.issue}</p>
+                        <p>Status: {order.status}</p>
+                    </div>
+                ))}
+            </div>
         </div>
     );
 }
