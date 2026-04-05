@@ -38,6 +38,6 @@ export class ClientController {
     async deleteClient(req: Request, res: Response){
         const id = Number(req.params.id);
         const cliente = await service.deleteClient(id);
-        return res.status(200).json(cliente);
+        return res.status(200).send();
     }
 }
