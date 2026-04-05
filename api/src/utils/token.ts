@@ -1,0 +1,15 @@
+import jwt, { SignOptions } from 'jsonwebtoken'
+
+interface TokenPayload {
+    id: number    // mesmo campo do model User gerado pelo Prisma
+    email: string
+}
+
+export function generateToken(payload: TokenPayload): string {
+  const secret = process.env.JWT_SECRET!
+  const expiresIn = process.env.JWT_EXPIRES_IN || '1d'
+
+  return jwt.sign(payload, secret, {
+    expiresIn: expiresIn as SignOptions['expiresIn'],
+  })
+}
