@@ -5,6 +5,19 @@ interface TokenPayload {
     email: string
 }
 
+interface TokenPayload {
+  id: number
+  email: string
+  iat: number
+  exp: number
+}
+
+export function verifyToken(token: string): TokenPayload {
+  const secret = process.env.JWT_SECRET!
+  const decoded = jwt.verify(token, secret) as TokenPayload
+  return decoded
+}
+
 export function generateToken(payload: TokenPayload): string {
   const secret = process.env.JWT_SECRET!
   const expiresIn = process.env.JWT_EXPIRES_IN || '1d'
