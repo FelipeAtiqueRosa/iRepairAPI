@@ -5,8 +5,13 @@ import { errorHandler } from '../middlewares/errorHandler';
 import clienteRoutes from '../domains/clients/clients.routes';
 import serviceOrderRoutes from '../domains/service-orders/service-orders.routes';
 import { authMiddleware } from '../middlewares/authMiddleware';
+import cors from 'cors'
 
 const app = express();
+app.use(cors({
+origin: ['http://localhost:5173', 'http://127.0.0.1:5173'],
+credentials: true,                // OBRIGATÓRIO para enviar/receber cookies
+}))
 app.use(cookieParser());
 app.use(express.json());
 
