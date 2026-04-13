@@ -8,8 +8,6 @@ interface TokenPayload {
 interface TokenPayload {
   id: number
   email: string
-  iat: number
-  exp: number
 }
 
 export function verifyToken(token: string): TokenPayload {
